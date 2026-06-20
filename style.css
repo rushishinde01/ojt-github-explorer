@@ -702,3 +702,16 @@ ul {
     grid-template-columns: 1fr 320px;
   }
 }
+
+/* ── 15c. Small Mobile (400px or less) ────────────────────────── */
+@media (max-width: 400px) {
+  .main-content {
+    padding: var(--space-md) var(--space-sm);
+  }
+  .profile-card {
+    padding: var(--space-md);
+  }
+  .profile-stats {
+    gap: var(--space-md);
+  }
+}
