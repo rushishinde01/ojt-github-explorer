@@ -20,4 +20,12 @@ const fetchUser = async (username) => {
   return response.json();
 };
 
-export { fetchUser };
+// Fetches up to 100 public repos for a user, sorted by last updated date
+const fetchRepos = async (username) => {
+  const url = `${BASE_URL}/users/${username}/repos?per_page=100&sort=updated`;
+  const response = await fetch(url, { headers: HEADERS });
+  if (!response.ok) handleErrorStatus(response.status);
+  return response.json();
+};
+
+export { fetchUser, fetchRepos };
