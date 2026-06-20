@@ -91,4 +91,52 @@ const renderProfile = (user) => {
   `;
 };
 
-export { renderProfile, formatDate, formatNumber };
+// Renders the sortable repo card list into #repo-list
+const renderRepos = (repos) => {
+  const list = document.getElementById('repo-list');
+
+  if (repos.length === 0) {
+    list.innerHTML = '<p class="no-repos-msg">No public repositories found.</p>';
+    return;
+  }
+
+  list.innerHTML = repos.map((repo) => {
+    // Language badge — hidden entirely when language is null
+    const langBadge = repo.language
+      ? `<span class="lang-badge">
+           <span class="lang-dot" aria-hidden="true"></span>
+           ${repo.language}
+         </span>`
+      : '';
+
+    // Description — italic placeholder when null
+    const description = repo.description
+      ? `<p class="repo-description">${repo.description}</p>`
+      : `<p class="repo-description no-description">No description provided</p>`;
+
+    return `
+      <li class="repo-card">
+        <a
+          class="repo-name"
+          href="${repo.html_url}"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="${repo.name}"
+        >${repo.name}</a>
+        ${description}
+        <div class="repo-footer">
+          ${langBadge}
+          <span class="repo-stat" aria-label="${repo.stargazers_count} stars">
+            ⭐ ${formatNumber(repo.stargazers_count)}
+          </span>
+          <span class="repo-stat" aria-label="${repo.forks_count} forks">
+            🍴 ${formatNumber(repo.forks_count)}
+          </span>
+          <span class="repo-updated">Updated ${formatDate(repo.updated_at)}</span>
+        </div>
+      </li>
+    `;
+  }).join('');
+};
+
+export { renderProfile, renderRepos, formatDate, formatNumber };
