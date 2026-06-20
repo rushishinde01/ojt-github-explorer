@@ -96,7 +96,7 @@ const renderRepos = (repos) => {
   const list = document.getElementById('repo-list');
 
   if (repos.length === 0) {
-    list.innerHTML = '<p class="no-repos-msg">No public repositories found.</p>';
+    list.innerHTML = '<p class="no-repos-msg">No public repositories</p>';
     return;
   }
 
