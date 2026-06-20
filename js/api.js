@@ -14,16 +14,16 @@ const handleErrorStatus = (status) => {
 };
 
 // Fetches a single GitHub user's public profile from /users/{username}
-const fetchUser = async (username) => {
-  const response = await fetch(`${BASE_URL}/users/${username}`, { headers: HEADERS });
+const fetchUser = async (username, signal) => {
+  const response = await fetch(`${BASE_URL}/users/${username}`, { headers: HEADERS, signal });
   if (!response.ok) handleErrorStatus(response.status);
   return response.json();
 };
 
 // Fetches up to 100 public repos for a user, sorted by last updated date
-const fetchRepos = async (username) => {
+const fetchRepos = async (username, signal) => {
   const url = `${BASE_URL}/users/${username}/repos?per_page=100&sort=updated`;
-  const response = await fetch(url, { headers: HEADERS });
+  const response = await fetch(url, { headers: HEADERS, signal });
   if (!response.ok) handleErrorStatus(response.status);
   return response.json();
 };
