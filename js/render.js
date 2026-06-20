@@ -139,4 +139,41 @@ const renderRepos = (repos) => {
   }).join('');
 };
 
-export { renderProfile, renderRepos, formatDate, formatNumber };
+// Computes language breakdown from repos and renders pure CSS bar chart into #chart-container
+const renderChart = (repos) => {
+  const container = document.getElementById('chart-container');
+
+  const langCounts = {};
+  let totalWithLanguage = 0;
+
+  repos.forEach((repo) => {
+    if (repo.language) {
+      langCounts[repo.language] = (langCounts[repo.language] || 0) + 1;
+      totalWithLanguage += 1;
+    }
+  });
+
+  if (totalWithLanguage === 0) {
+    container.innerHTML = '<p class="no-repos-msg">No language data available.</p>';
+    return;
+  }
+
+  const sortedLangs = Object.entries(langCounts).sort((a, b) => b[1] - a[1]);
+
+  container.innerHTML = sortedLangs.map(([lang, count]) => {
+    const percentage = ((count / totalWithLanguage) * 100).toFixed(1);
+    return `
+      <div class="chart-row">
+        <div class="chart-label-row">
+          <span class="chart-lang">${lang}</span>
+          <span class="chart-count">${count} ${count === 1 ? 'repo' : 'repos'} (${percentage}%)</span>
+        </div>
+        <div class="chart-bar-track">
+          <div class="chart-bar-fill" style="width: ${percentage}%;"></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+};
+
+export { renderProfile, renderRepos, renderChart, formatDate, formatNumber };
