@@ -176,4 +176,60 @@ const renderChart = (repos) => {
   }).join('');
 };
 
-export { renderProfile, renderRepos, renderChart, formatDate, formatNumber };
+// Toggles the visibility of the loading spinner and the results container
+const renderLoading = (isLoading) => {
+  const loading = document.getElementById('loading');
+  const results = document.getElementById('results');
+  const emptyState = document.getElementById('empty-state');
+  const error = document.getElementById('error');
+
+  if (isLoading) {
+    loading.classList.remove('hidden');
+    results.classList.add('hidden');
+    emptyState.classList.add('hidden');
+    error.classList.add('hidden');
+  } else {
+    loading.classList.add('hidden');
+    results.classList.remove('hidden');
+  }
+};
+
+// Displays a clean error message and hides the results and loading states
+const renderError = (message) => {
+  const errorBox = document.getElementById('error');
+  const errorText = document.getElementById('error-message');
+  const results = document.getElementById('results');
+  const loading = document.getElementById('loading');
+  const emptyState = document.getElementById('empty-state');
+
+  errorText.textContent = message;
+  errorBox.classList.remove('hidden');
+  results.classList.add('hidden');
+  loading.classList.add('hidden');
+  emptyState.classList.add('hidden');
+};
+
+// Resets all results, error message, and toggles elements back to the empty state
+const clearResults = () => {
+  document.getElementById('profile-section').innerHTML = '';
+  document.getElementById('repo-list').innerHTML = '';
+  document.getElementById('chart-container').innerHTML = '';
+  document.getElementById('error-message').textContent = '';
+
+  document.getElementById('results').classList.add('hidden');
+  document.getElementById('loading').classList.add('hidden');
+  document.getElementById('error').classList.add('hidden');
+  document.getElementById('empty-state').classList.remove('hidden');
+  document.getElementById('validation-msg').classList.add('hidden');
+};
+
+export {
+  renderProfile,
+  renderRepos,
+  renderChart,
+  renderLoading,
+  renderError,
+  clearResults,
+  formatDate,
+  formatNumber
+};
